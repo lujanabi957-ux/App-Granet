@@ -1,0 +1,1432 @@
+/* ==========================================================
+   RESET
+========================================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    text-decoration: none;
+}
+
+/* ==========================================================
+   VARIABLES
+========================================================== */
+
+:root{
+
+    --verde:#2E7D32;
+    --verde-oscuro:#1B5E20;
+    --verde-claro:#43A047;
+
+    --blanco:#FFFFFF;
+    --gris:#EEF5EF;
+    --texto:#263238;
+
+}
+
+/* ==========================================================
+   BODY
+========================================================== */
+
+body{
+
+    font-family:"Segoe UI",sans-serif;
+
+    background:var(--gris);
+
+    min-height:100vh;
+
+}
+
+/* ==========================================================
+   PANTALLA LOGIN
+========================================================== */
+
+.pantalla-app{
+
+    min-height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:30px;
+
+}
+
+/* ==========================================================
+   LOGIN
+========================================================== */
+
+.login-contenedor{
+
+    width:100%;
+    max-width:380px;
+
+    background:var(--verde);
+
+    padding:35px;
+
+    border-radius:20px;
+
+    text-align:center;
+
+    box-shadow:0 12px 30px rgba(0,0,0,.18);
+
+}
+
+/* ==========================================================
+   LOGO
+========================================================== */
+
+.logo{
+
+    width:290px;
+
+    margin-bottom:35px;
+
+}
+
+/* ==========================================================
+   FORMULARIO
+========================================================== */
+
+.login-form{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:18px;
+
+}
+
+.input-grupo{
+
+    text-align:left;
+
+}
+
+.input-grupo label{
+
+    display:block;
+
+    margin-bottom:8px;
+
+    color:white;
+
+    font-weight:600;
+
+}
+
+.input-grupo input{
+
+    width:100%;
+
+    padding:14px;
+
+    border:2px solid transparent;
+
+    border-radius:12px;
+
+    font-size:15px;
+
+    background:white;
+
+    color:var(--texto);
+
+    outline:none;
+
+    transition:.3s;
+
+}
+
+.input-grupo input::placeholder{
+
+    color:#999;
+
+}
+
+.input-grupo input:focus{
+
+    border-color:#66BB6A;
+
+    box-shadow:0 0 10px rgba(102,187,106,.30);
+
+}
+
+/* ==========================================================
+   BOTÓN
+========================================================== */
+
+.btn-principal{
+
+    margin-top:10px;
+
+    width:100%;
+
+    padding:15px;
+
+    border-radius:12px;
+
+    border:1px solid white;
+
+    background:var(--verde-oscuro);
+
+    color:white;
+
+    font-size:17px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.btn-principal:hover{
+
+    background:var(--verde-claro);
+
+    transform:translateY(-2px);
+
+}
+
+.btn-principal:active{
+
+    transform:scale(.98);
+
+}
+
+/* ==========================================================
+   LINKS
+========================================================== */
+
+.recuperar{
+
+    display:block;
+
+    margin-top:20px;
+
+    color:white;
+
+    text-decoration:none;
+
+    font-size:14px;
+
+}
+
+.recuperar:hover{
+
+    color:#C8E6C9;
+
+}
+
+/* ==========================================================
+   VERSIÓN
+========================================================== */
+
+.version{
+
+    margin-top:22px;
+
+    color:rgba(255,255,255,.75);
+
+    font-size:12px;
+
+}
+
+/* ==========================================================
+   SEGUNDA PANTALLA (HOME)
+========================================================== */
+
+.pantalla-home{
+
+    width:100%;
+
+    max-width:380px;
+
+    height:760px;
+
+    margin:30px auto;
+
+    background:white;
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+    box-shadow:0 12px 30px rgba(0,0,0,.18);
+
+    position:relative;
+
+    display:flex;
+
+    flex-direction:column;
+
+}
+
+/* ==========================================================
+   HEADER
+========================================================== */
+
+.home-header{
+
+    height:90px;
+
+    background:var(--verde);
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+.logo-header{
+
+    width:230px;
+
+}
+
+/* ==========================================================
+   CONTENIDO
+========================================================== */
+
+.home-contenido{
+
+    flex:1;
+
+    padding:20px;
+
+    background:#F5F5F5;
+
+}
+
+/* ==========================================================
+   TARJETAS
+========================================================== */
+
+.tarjeta-silo{
+
+    background:white;
+
+    border-radius:14px;
+
+    padding:50px;
+
+    margin-bottom:18px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    box-shadow:0 5px 15px rgba(0,0,0,.10);
+
+    transition:.3s;
+
+    cursor:pointer;
+
+
+}
+
+.tarjeta-silo:hover{
+
+    transform:translateY(-3px);
+
+}
+
+.silo-info h3{
+
+    color:var(--texto);
+
+    font-size:23px;
+
+    margin-bottom:6px;
+
+}
+
+.silo-info p{
+
+    color:var(--verde);
+
+    font-size:17px;
+
+}
+
+.flecha{
+
+    color:var(--verde);
+
+    font-size:45px;
+
+    font-weight:bold;
+
+}
+
+/* ==========================================================
+   MENÚ INFERIOR
+========================================================== */
+
+.menu-inferior{
+
+    height:75px;
+
+    background:white;
+
+    border-top:1px solid #E0E0E0;
+
+    display:flex;
+
+    justify-content:space-around;
+
+    align-items:center;
+
+}
+
+.menu-inferior a{
+
+    text-decoration:none;
+
+    color:var(--verde);
+
+    font-size:15px;
+
+    text-align:center;
+
+    transition:.3s;
+
+}
+
+.menu-inferior a:hover{
+
+    color:var(--verde-claro);
+
+}
+/* ==========================================================
+   PANTALLA DETALLE SILOBOLSA
+========================================================== */
+
+.pantalla-detalle{
+
+    width:100%;
+    max-width:380px;
+
+    min-height:760px;
+
+    margin:30px auto;
+
+    background:#F5F5F5;
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+    box-shadow:0 12px 30px rgba(0,0,0,.18);
+
+    display:flex;
+
+    flex-direction:column;
+
+    flex:1;
+
+}
+
+/* ==========================================================
+   HEADER
+========================================================== */
+
+.detalle-header{
+
+    background:#2E7D32;
+
+    height:80px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    position:relative;
+
+}
+
+.detalle-header h1{
+
+    color:white;
+
+    font-size:30px;
+
+    font-weight:700;
+
+}
+
+/* ==========================================================
+   BOTÓN VOLVER
+========================================================== */
+
+.btn-volver{
+
+    position:absolute;
+
+    left:10px;
+
+    background:#43A047;
+
+    color:white;
+
+    text-decoration:none;
+
+    padding:7px 11px;
+
+    border-radius:8px;
+
+    font-size:20px;
+
+    font-weight:600;
+
+    transition:.3s;
+
+}
+
+.btn-volver:hover{
+
+    background:#66BB6A;
+
+}
+
+/* ==========================================================
+   MAPA
+========================================================== */
+
+.mapa{
+
+    margin:15px;
+
+    border-radius:10px;
+
+    overflow:hidden;
+
+    box-shadow:0 3px 10px rgba(0,0,0,.15);
+
+}
+
+.mapa img{
+
+    width:100%;
+
+    height:170px;
+
+    object-fit:cover;
+
+    display:block;
+
+}
+
+/* ==========================================================
+   TARJETAS
+========================================================== */
+
+.tarjeta-detalle{
+
+    background:white;
+
+    margin:10px 15px;
+
+    border-radius:12px;
+
+    padding:15px;
+
+    box-shadow:0 3px 8px rgba(0,0,0,.15);
+
+}
+
+.tarjeta-detalle h3{
+
+    font-size:24px;
+
+    color:#212121;
+
+    margin-bottom:12px;
+
+}
+
+/* ==========================================================
+   FILAS
+========================================================== */
+
+.fila-dato{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:10px 0;
+
+    border-bottom:1px solid #EEEEEE;
+
+}
+
+.fila-dato:last-child{
+
+    border-bottom:none;
+
+}
+
+/* ==========================================================
+   SENSOR
+========================================================== */
+
+.sensor{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    font-size:19px;
+
+    color:#212121;
+
+}
+
+/* ==========================================================
+   ICONOS
+========================================================== */
+
+.icono{
+
+    width:25px;
+
+    text-align:center;
+
+    font-size:22px;
+
+}
+
+/* ==========================================================
+   VALORES
+========================================================== */
+
+.valor{
+
+    font-size:20px;
+
+    font-weight:700;
+
+    color:#2E7D32;
+
+}
+
+/* ==========================================================
+   MOVIMIENTO
+========================================================== */
+
+.estado-movimiento{
+
+    font-size:18px;
+
+    font-weight:600;
+
+    color:#2E7D32;
+
+}
+
+/* ==========================================================
+   RESPONSIVE
+========================================================== */
+
+@media(max-width:420px){
+
+    .pantalla-detalle{
+
+        margin:0;
+
+        min-height:100vh;
+
+        border-radius:0;
+
+    }
+
+}
+/* ==========================================================
+   PANTALLA ALERTAS
+========================================================== */
+
+.pantalla-alertas{
+
+    width:100%;
+    max-width:380px;
+
+    min-height:760px;
+
+    margin:30px auto;
+
+    background:#F5F5F5;
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+    box-shadow:0 12px 30px rgba(0,0,0,.18);
+
+    display:flex;
+
+    flex-direction:column;
+
+}
+
+/* HEADER */
+
+.alertas-header{
+
+    background:#2E7D32;
+
+    color:white;
+
+    padding:20px;
+
+    position:relative;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+.alertas-header h1{
+
+    font-size:30px;
+
+    text-align:center;
+
+    font-weight:666;
+
+}
+
+/* CONTENIDO */
+
+.alertas-contenido{
+
+    flex:1;
+
+    padding:18px;
+
+    overflow-y:auto;
+
+}
+
+/* TARJETAS */
+
+.tarjeta-alerta{
+
+    background:white;
+
+    border-radius:12px;
+
+    padding:15px;
+
+    margin-bottom:18px;
+
+    box-shadow:0 4px 10px rgba(0,0,0,.20);
+
+}
+
+.tarjeta-alerta h3{
+
+    color:#444;
+
+    margin-bottom:12px;
+
+    font-size:17px;
+
+}
+
+/* INFORMACIÓN */
+
+.alerta-info{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+
+    margin-bottom:15px;
+
+}
+
+.icono-alerta{
+
+    font-size:34px;
+
+}
+
+.alerta-info p{
+
+    font-size:17px;
+
+    color:#333;
+
+    line-height:1.3;
+
+}
+
+/* BOTÓN */
+
+.btn-ver{
+
+    display:block;
+
+    margin:auto;
+
+    padding:8px 30px;
+
+    border:none;
+
+    border-radius:8px;
+
+    background:#C62828;
+
+    color:white;
+
+    font-size:16px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+    box-shadow:0 4px 8px rgba(0,0,0,.30);
+
+}
+.btn-ver:hover{
+
+    background:#E53935;
+
+    transform:translateY(-2px);
+
+    box-shadow:0 7px 14px rgba(0,0,0,.35);
+
+}
+
+/* MENÚ */
+
+.menu-inferior a.activo{
+
+    color:#2E7D32;
+
+    font-weight:bold;
+
+}
+/* ==========================================================
+   PANTALLA DETALLE ALERTA
+========================================================== */
+
+.pantalla-alerta-detalle{
+
+    width:100%;
+    max-width:380px;
+
+    min-height:760px;
+
+    margin:30px auto;
+
+    background:#F5F5F5;
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+    box-shadow:0 12px 30px rgba(0,0,0,.18);
+
+    display:flex;
+
+    flex-direction:column;
+
+}
+
+/* ==========================
+        HEADER
+========================== */
+
+.detalle-alerta-header{
+
+    background:#2E7D32;
+
+    color:white;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    position:relative;
+
+    padding:20px;
+
+}
+
+.detalle-alerta-header h1{
+
+    font-size:30px;
+
+    font-weight:700;
+
+}
+
+/* ==========================
+    INFORMACIÓN ALERTA
+========================== */
+
+.info-alerta{
+
+    padding:18px;
+
+    background:white;
+
+    text-align:center;
+
+    border-bottom:1px solid #E0E0E0;
+
+}
+
+.info-alerta h2{
+
+    color:#2E7D32;
+
+    margin-bottom:8px;
+
+    font-size:24px;
+
+}
+
+.alerta-activa{
+
+    color:#C62828;
+
+    font-weight:600;
+
+    font-size:16px;
+
+}
+
+/* ==========================
+         MAPA
+========================== */
+
+.mapa{
+
+    margin:15px;
+
+    border-radius:12px;
+
+    overflow:hidden;
+
+    box-shadow:0 3px 10px rgba(0,0,0,.18);
+
+}
+
+.mapa img{
+
+    width:100%;
+
+    height:150px;
+
+    object-fit:cover;
+
+    display:block;
+
+}
+
+/* ==========================
+        TARJETAS
+========================== */
+
+.tarjeta-alerta{
+
+    background:white;
+
+    margin:10px 15px;
+
+    border-radius:12px;
+
+    padding:15px;
+
+    box-shadow:0 3px 10px rgba(0,0,0,.15);
+
+}
+
+.tarjeta-alerta h3{
+
+    margin-bottom:15px;
+
+    color:#424242;
+
+    font-size:18px;
+
+}
+
+/* ==========================
+        GRÁFICOS
+========================== */
+
+.grafico{
+
+    width:100%;
+
+    border-radius:8px;
+
+}
+
+/* ==========================
+      DATOS ALERTA
+========================== */
+
+.dato-alerta{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:10px 0;
+
+    border-bottom:1px solid #EEEEEE;
+
+    font-size:16px;
+
+}
+
+.dato-alerta:last-child{
+
+    border-bottom:none;
+
+}
+
+.dato-alerta span{
+
+    color:#616161;
+
+}
+
+.dato-alerta strong{
+
+    color:#2E7D32;
+
+}
+
+/* ==========================
+      BOTÓN FINAL
+========================== */
+
+.pantalla-alerta-detalle .btn-principal{
+
+    width:90%;
+
+    margin:20px auto;
+
+}
+/* ==========================================================
+   PANTALLA HISTORIAL
+========================================================== */
+
+.pantalla-historial{
+
+    width:100%;
+    max-width:380px;
+
+    min-height:760px;
+
+    margin:30px auto;
+
+    background:#F5F5F5;
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+    box-shadow:0 12px 30px rgba(0,0,0,.18);
+
+    display:flex;
+
+    flex-direction:column;
+
+}
+
+/* ==========================
+        HEADER
+========================== */
+
+.historial-header{
+
+    background:#2E7D32;
+
+    color:white;
+
+    position:relative;
+
+    text-align:center;
+
+    padding:22px;
+
+}
+
+.historial-header h1{
+
+    font-size:30px;
+
+    font-weight:700;
+
+    line-height:1.2;
+
+}
+
+/* ==========================
+      CONTENIDO
+========================== */
+
+.historial-contenido{
+
+    padding:18px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:18px;
+
+    flex:1;
+
+}
+
+/* ==========================
+        TARJETAS
+========================== */
+
+.tarjeta-historial{
+
+    background:white;
+
+    border-radius:12px;
+
+    padding:20px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    text-decoration:none;
+
+    color:#212121;
+
+    box-shadow:0 4px 12px rgba(0,0,0,.15);
+
+    transition:.25s;
+
+}
+
+.tarjeta-historial:hover{
+
+    transform:translateY(-3px);
+
+    box-shadow:0 8px 18px rgba(0,0,0,.20);
+
+}
+
+/* ==========================
+      INFORMACIÓN
+========================== */
+
+.info-historial{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+
+}
+
+.icono-historial{
+
+    font-size:34px;
+
+}
+
+.info-historial h3{
+
+    font-size:19px;
+
+    color:#2E7D32;
+
+    margin-bottom:4px;
+
+}
+
+.info-historial p{
+
+    color:#757575;
+
+    font-size:14px;
+
+}
+
+/* ==========================
+        FLECHA
+========================== */
+
+.flecha-historial{
+
+    font-size:34px;
+
+    color:#2E7D32;
+
+    font-weight:bold;
+
+}
+/* ==========================================================
+   PANTALLA AJUSTES
+========================================================== */
+
+.pantalla-ajustes{
+
+    width:100%;
+    max-width:380px;
+
+    min-height:760px;
+
+    margin:30px auto;
+
+    background:#F5F5F5;
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+    box-shadow:0 12px 30px rgba(0,0,0,.18);
+
+    display:flex;
+
+    flex-direction:column;
+
+}
+
+/* ==========================
+        HEADER
+========================== */
+
+.ajustes-header{
+
+    background:#2E7D32;
+
+    color:white;
+
+    text-align:center;
+
+    position:relative;
+
+    padding:22px;
+
+}
+
+.ajustes-header h1{
+
+    font-size:30px;
+
+    font-weight:700;
+
+}
+
+/* ==========================
+      CONTENIDO
+========================== */
+
+.ajustes-contenido{
+
+    padding:18px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:18px;
+
+    flex:1;
+
+}
+
+/* ==========================
+       TARJETAS
+========================== */
+
+.tarjeta-ajuste{
+
+    background:white;
+
+    border-radius:12px;
+
+    padding:18px;
+
+    box-shadow:0 4px 12px rgba(0,0,0,.15);
+
+}
+
+.tarjeta-ajuste h3{
+
+    margin-bottom:15px;
+
+    color:#2E7D32;
+
+    font-size:20px;
+
+}
+
+/* ==========================
+        INPUTS
+========================== */
+
+.tarjeta-ajuste input[type="text"],
+.tarjeta-ajuste input[type="password"]{
+
+    width:100%;
+
+    padding:12px;
+
+    border:1px solid #CCC;
+
+    border-radius:8px;
+
+    font-size:15px;
+
+    margin-top:8px;
+
+}
+
+.tarjeta-ajuste input:focus{
+
+    outline:none;
+
+    border-color:#43A047;
+
+}
+
+/* ==========================
+     NOTIFICACIONES
+========================== */
+
+.switch-item{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin:12px 0;
+
+    font-size:16px;
+
+}
+
+/* ==========================
+      INFORMACIÓN
+========================== */
+
+.tarjeta-ajuste p{
+
+    margin:8px 0;
+
+    color:#555;
+
+    font-size:15px;
+
+}
+
+/* ==========================
+       BOTONES
+========================== */
+
+.btn-guardar{
+
+    background:#2E7D32;
+
+    color:white;
+
+    border:none;
+
+    padding:14px;
+
+    border-radius:10px;
+
+    font-size:17px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+    box-shadow:0 4px 10px rgba(0,0,0,.20);
+
+}
+
+.btn-guardar:hover{
+
+    background:#43A047;
+
+}
+
+.btn-cerrar{
+
+    background:#C62828;
+
+    color:white;
+
+    border:none;
+
+    padding:14px;
+
+    border-radius:10px;
+
+    font-size:17px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+    box-shadow:0 4px 10px rgba(0,0,0,.20);
+
+}
+
+.btn-cerrar:hover{
+
+    background:#E53935;
+
+}
+
+
+.icono-ayuda{
+    font-size: 2rem;
+    color:C62828;
+}
