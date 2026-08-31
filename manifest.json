@@ -1,0 +1,16 @@
+{
+  "short_name": "Granet",
+  "name": "Sistema de Monitoreo",
+  "icons": [
+    {
+      "src": "Documentos/Escritorio/App-Granet/granet_transparente.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ],
+  "start_url": "./loguin.html",
+  "background_color": "#FFFFFF",
+  "theme_color": "#2E7D32",
+  "display": "standalone",
+  "orientation": "portrait"
+}
