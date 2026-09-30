@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
 
     <meta charset="UTF-8">
@@ -9,75 +10,2065 @@
 
     <link rel="stylesheet" href="Style.css">
 
+    <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=support_agent"
+    >
+
+    <!-- SDK oficial de Supabase -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- Configuración PWA -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#2E7D32">
+    <meta name="mobile-web-app-capable" content="yes">
+
+    <!-- Clase utilizada por el JS para ocultar pantallas -->
+    <style>
+        .seccion-oculta {
+            display: none !important;
+        }
+    </style>
+
 </head>
+
 
 <body>
 
-    <section class="pantalla-app">
 
-        <div class="login-contenedor">
+<!-- =========================================================
+     PANTALLA LOGIN / REGISTRO
+========================================================= -->
 
-            <div class="login-logo">
+<section id="login" class="pantalla-app">
 
-                <img
-                    class="logo"
-                    src="granet_blanco.png"
-                    alt="Logo Granet">
+    <div class="login-contenedor">
+
+        <div class="login-logo columna">
+
+            <img
+                class="logo"
+                src="granet_blanco.png"
+                alt="Logo Granet"
+            >
+            <!-- ================= PESTAÑAS ================= -->
+
+        <div class="pestanias-auth">
+
+            <button
+                type="button"
+                id="tab-login"
+                class="btn-tab active"
+                onclick="cambiarModoAuth('login')"
+            >
+                Iniciar sesión
+            </button>
+
+
+            <button
+                type="button"
+                id="tab-registro"
+                class="btn-tab"
+                onclick="cambiarModoAuth('registro')"
+            >
+                Crear cuenta
+            </button>
+
+        </div>
+
+        </div>
+
+
+        
+
+
+        <!-- ================= FORMULARIO ================= -->
+
+        <div class="columna">
+            <form
+            id="form-auth"
+            class="login-form"
+            >
+
+            <h3 id="auth-titulo">
+                ¡Bienvenido!
+            </h3>
+
+
+            <p
+                id="auth-subtitulo"
+                class="version"
+            >
+                Ingresá tus credenciales para acceder.
+            </p>
+
+
+            <!-- ================= USUARIO ================= -->
+
+            <div class="input-grupo">
+
+                <label for="auth-email">
+                    Usuario
+                </label>
+
+                <input
+                    type="email"
+                    id="auth-email"
+                    placeholder="Ej: Estancia Los Álamos"
+                    required
+                >
 
             </div>
 
-            <form class="login-form" action="home.html" method="GET">
 
-                <div class="input-grupo">
+            <!-- ================= CONTRASEÑA ================= -->
 
-                    <label for="usuario">
-                        Usuario
-                    </label>
+            <div
+                class="input-grupo"
+                id="campo-password"
+            >
 
-                    <input
-                        type="text"
-                        id="usuario"
-                        placeholder="Ej: Estancia Los Álamos"
-                        required>
+                <label for="auth-password">
+                    Contraseña
+                </label>
 
-                </div>
+                <input
+                    type="password"
+                    id="auth-password"
+                    placeholder="••••••••"
+                    minlength="6"
+                    required
+                >
 
-                <div class="input-grupo">
+            </div>
 
-                    <label for="password">
-                        Contraseña
-                    </label>
 
-                    <input
-                        type="password"
-                        id="password"
-                        placeholder="••••••••"
-                        required>
+            <!-- ================= BOTÓN ================= -->
 
-                </div>
-
-                <button type="submit" class="btn-principal">
-
-                    Iniciar sesión
-
-                </button>
+            <button
+                type="submit"
+                class="btn-principal"
+                id="btn-auth-submit"
+            >
+                Iniciar sesión
+            </button>
 
             </form>
+        
 
-            <a href="#" class="recuperar">
 
+        <!-- ================= OPCIONES ================= -->
+
+        <div class="opciones-auth">
+
+            <a
+                href="#"
+                class="recuperar"
+                id="link-olvido"
+                onclick="cambiarModoAuth('recuperar')"
+            >
                 ¿Olvidaste tu contraseña?
-
             </a>
 
-            <p class="version">
 
-                Versión 1.0
+            <p id="texto-cambio-modo">
 
+                ¿No tenés cuenta?
+
+                <a
+                    href="#"
+                    class="recuperar"
+                    onclick="cambiarModoAuth('registro')"
+                >
+                    Registrate acá
+                </a>
+
+            </p>
+
+
+            <a
+                href="#"
+                class="recuperar seccion-oculta"
+                id="link-volver"
+                onclick="cambiarModoAuth('login')"
+            >
+                ← Volver al inicio de sesión
+            </a>
+
+        </div>
+
+
+        <p class="version">
+            Versión 1.0
+        </p>
+
+    </div>
+</div>
+</section>
+
+
+<!-- =========================================================
+     APLICACIÓN
+========================================================= -->
+
+<div id="pantalla-app" class="seccion-oculta">
+
+
+<!-- =========================================================
+     PANTALLA HOME
+========================================================= -->
+
+<section id="home" class="pantalla-home">
+
+    <header class="home-header">
+
+        <img
+            src="logo_encabezado.png"
+            class="logo-header"
+        >
+
+    </header>
+
+
+    <main class="home-contenido">
+
+        <a href="detallesilos.html">
+
+            <div class="tarjeta-silo">
+
+                <div class="silo-info">
+
+                    <h3>
+                        Silobolsa 1
+                    </h3>
+
+                    <p>
+                        🟢 Todo en buen estado
+                    </p>
+
+                </div>
+
+                <span class="flecha">
+                    ›
+                </span>
+
+            </div>
+
+
+            <div class="tarjeta-silo">
+
+                <div class="silo-info">
+
+                    <h3>
+                        Silobolsa 2
+                    </h3>
+
+                    <p>
+                        🟢 Todo en buen estado
+                    </p>
+
+                </div>
+
+                <span class="flecha">
+                    ›
+                </span>
+
+            </div>
+
+
+            <div class="tarjeta-silo">
+
+                <div class="silo-info">
+
+                    <h3>
+                        Silobolsa 3
+                    </h3>
+
+                    <p>
+                        🟢 Todo en buen estado
+                    </p>
+
+                </div>
+
+                <span class="flecha">
+                    ›
+                </span>
+
+            </div>
+
+        </a>
+
+    </main>
+
+
+    <nav class="menu-inferior">
+
+        <a href="home.html" class="activo">
+            🏠<br>Inicio
+        </a>
+
+        <a href="alertas.html">
+            🔔<br>Alertas
+        </a>
+
+        <a href="historial.html">
+            🕒<br>Historial
+        </a>
+
+        <a href="https://wa.me/542494374820?text=Necesito%20asistencia%20tecnica%20porfavor!!!%20 del campo/estancia:">
+
+            <span class="material-symbols-outlined icono-ayuda">
+                support_agent
+            </span>
+
+            <br>Ayuda
+
+        </a>
+
+        <a href="ajustes.html">
+            ⚙️<br>Ajustes
+        </a>
+
+    </nav>
+
+</section>
+
+
+<!-- =========================================================
+     DETALLE SILOBOLSA
+========================================================= -->
+
+<section id="detalle-silobolsa" class="pantalla-detalle">
+
+    <header class="detalle-header">
+
+        <a href="home.html" class="btn-volver">
+            ←
+        </a>
+
+        <h1>
+            Silobolsa 1
+        </h1>
+
+    </header>
+
+
+    <div class="mapa">
+
+        <img
+            src="mapa.jpg"
+            alt="Ubicación de la silobolsa"
+        >
+
+    </div>
+
+
+    <div class="tarjeta-detalle">
+
+        <h3>
+            Temperatura
+        </h3>
+
+
+        <div class="fila-dato">
+
+            <div class="sensor">
+
+                <span class="icono">
+                    🌡️
+                </span>
+
+                Sensor 1
+
+            </div>
+
+            <span class="valor">
+                23°C
+            </span>
+
+        </div>
+
+
+        <div class="fila-dato">
+
+            <div class="sensor">
+
+                <span class="icono">
+                    🌡️
+                </span>
+
+                Sensor 2
+
+            </div>
+
+            <span class="valor">
+                23°C
+            </span>
+
+        </div>
+
+
+        <div class="fila-dato">
+
+            <div class="sensor">
+
+                <span class="icono">
+                    🌡️
+                </span>
+
+                Sensor 3
+
+            </div>
+
+            <span class="valor">
+                23°C
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <div class="tarjeta-detalle">
+
+        <h3>
+            Humedad
+        </h3>
+
+
+        <div class="fila-dato">
+
+            <div class="sensor">
+
+                <span class="icono">
+                    💧
+                </span>
+
+                Sensor 1
+
+            </div>
+
+            <span class="valor">
+                64%
+            </span>
+
+        </div>
+
+
+        <div class="fila-dato">
+
+            <div class="sensor">
+
+                <span class="icono">
+                    💧
+                </span>
+
+                Sensor 2
+
+            </div>
+
+            <span class="valor">
+                64%
+            </span>
+
+        </div>
+
+
+        <div class="fila-dato">
+
+            <div class="sensor">
+
+                <span class="icono">
+                    💧
+                </span>
+
+                Sensor 3
+
+            </div>
+
+            <span class="valor">
+                64%
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <div class="tarjeta-detalle">
+
+        <h3>
+            Movimiento
+        </h3>
+
+
+        <div class="fila-dato">
+
+            <div class="sensor">
+
+                <span class="icono">
+                    ✔
+                </span>
+
+                Sensor 1
+
+            </div>
+
+            <span class="estado-movimiento">
+                Sin movimiento
+            </span>
+
+        </div>
+
+
+        <div class="fila-dato">
+
+            <div class="sensor">
+
+                <span class="icono">
+                    ✔
+                </span>
+
+                Sensor 2
+
+            </div>
+
+            <span class="estado-movimiento">
+                Sin movimiento
+            </span>
+
+        </div>
+
+
+        <div class="fila-dato">
+
+            <div class="sensor">
+
+                <span class="icono">
+                    ✔
+                </span>
+
+                Sensor 3
+
+            </div>
+
+            <span class="estado-movimiento">
+                Sin movimiento
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <nav class="menu-inferior">
+
+        <a href="home.html" class="activo">
+            🏠<br>Inicio
+        </a>
+
+        <a href="alertas.html">
+            🔔<br>Alertas
+        </a>
+
+        <a href="historial.html">
+            🕒<br>Historial
+        </a>
+
+        <a href="https://wa.me/542494374820?text=Necesito%20asistencia%20tecnica%20porfavor!!!%20 del campo/estancia:">
+
+            <span class="material-symbols-outlined icono-ayuda">
+                support_agent
+            </span>
+
+            <br>Ayuda
+
+        </a>
+
+        <a href="ajustes.html">
+            ⚙️<br>Ajustes
+        </a>
+
+    </nav>
+
+</section>
+
+
+<!-- =========================================================
+     ALERTAS
+========================================================= -->
+
+<section id="alertas" class="pantalla-alertas">
+
+    <header class="alertas-header">
+
+        <a href="home.html" class="btn-volver">
+            ←
+        </a>
+
+        <h1>
+            Alertas esta semana
+        </h1>
+
+    </header>
+
+
+    <main class="alertas-contenido">
+
+        <a href="detallealerta.html">
+
+            <div class="tarjeta-alerta">
+
+                <h3>
+                    Silobolsa 1
+                </h3>
+
+                <div class="alerta-info">
+
+                    <span class="icono-alerta">
+                        ⚠️
+                    </span>
+
+                    <p>
+                        Temperatura baja,
+                        respecto a externa
+                    </p>
+
+                </div>
+
+                <button
+                    type="submit"
+                    class="btn-ver"
+                >
+                    Ver
+                </button>
+
+            </div>
+
+
+            <div class="tarjeta-alerta">
+
+                <h3>
+                    Silobolsa 2
+                </h3>
+
+                <div class="alerta-info">
+
+                    <span class="icono-alerta">
+                        ⚠️
+                    </span>
+
+                    <p>
+                        Humedad más alta
+                        respecto a la externa
+                    </p>
+
+                </div>
+
+                <button class="btn-ver">
+                    Ver
+                </button>
+
+            </div>
+
+        </a>
+
+    </main>
+
+
+    <nav class="menu-inferior">
+
+        <a href="home.html">
+            🏠<br>Inicio
+        </a>
+
+        <a href="alertas.html" class="activo">
+            🔔<br>Alertas
+        </a>
+
+        <a href="historial.html">
+            🕒<br>Historial
+        </a>
+
+        <a href="https://wa.me/542494374820?text=Necesito%20asistencia%20tecnica%20porfavor!!!%20 del campo/estancia:">
+
+            <span class="material-symbols-outlined icono-ayuda">
+                support_agent
+            </span>
+
+            <br>Ayuda
+
+        </a>
+
+        <a href="ajustes.html">
+            ⚙️<br>Ajustes
+        </a>
+
+    </nav>
+
+</section>
+
+
+<!-- =========================================================
+     DETALLE DE ALERTA
+========================================================= -->
+
+<section
+    id="detalle-alerta"
+    class="pantalla-alerta-detalle"
+>
+
+    <header class="detalle-alerta-header">
+
+        <a href="alertas.html" class="btn-volver">
+            ←
+        </a>
+
+        <h1>
+            Alerta
+        </h1>
+
+    </header>
+
+
+    <div class="info-alerta">
+
+        <h2>
+            Silobolsa 1
+        </h2>
+
+        <p class="alerta-activa">
+            ⚠ Temperatura superior a la externa
+        </p>
+
+    </div>
+
+
+    <div class="mapa">
+
+        <img
+            src="mapa.jpg"
+            alt="Ubicación"
+        >
+
+    </div>
+
+
+    <div class="tarjeta-alerta">
+
+        <h3>
+            Temperatura
+        </h3>
+
+        <img
+            src="grafico_temperatura.png"
+            alt="Gráfico de temperatura"
+            class="grafico"
+        >
+
+    </div>
+
+
+    <div class="tarjeta-alerta">
+
+        <h3>
+            Humedad
+        </h3>
+
+        <img
+            src="grafico_humedad.png"
+            alt="Gráfico de humedad"
+            class="grafico"
+        >
+
+    </div>
+
+
+    <div class="tarjeta-alerta">
+
+        <h3>
+            Detalle de la alerta
+        </h3>
+
+
+        <div class="dato-alerta">
+
+            <span>
+                Barra
+            </span>
+
+            <strong>
+                Barra 2
+            </strong>
+
+        </div>
+
+
+        <div class="dato-alerta">
+
+            <span>
+                Sensor
+            </span>
+
+            <strong>
+                Sensor 3
+            </strong>
+
+        </div>
+
+
+        <div class="dato-alerta">
+
+            <span>
+                Hora
+            </span>
+
+            <strong>
+                15:42 hs
+            </strong>
+
+        </div>
+
+
+        <div class="dato-alerta">
+
+            <span>
+                Temperatura detectada
+            </span>
+
+            <strong>
+                34°C
+            </strong>
+
+        </div>
+
+
+        <div class="dato-alerta">
+
+            <span>
+                Temperatura externa
+            </span>
+
+            <strong>
+                26°C
+            </strong>
+
+        </div>
+
+
+        <div class="dato-alerta">
+
+            <span>
+                Diferencia
+            </span>
+
+            <strong>
+                +8°C
+            </strong>
+
+        </div>
+
+    </div>
+
+
+    <button class="btn-principal">
+        Marcar como revisada
+    </button>
+
+
+    <nav class="menu-inferior">
+
+        <a href="home.html">
+            🏠<br>Inicio
+        </a>
+
+        <a href="alertas.html" class="activo">
+            🔔<br>Alertas
+        </a>
+
+        <a href="historial.html">
+            🕒<br>Historial
+        </a>
+
+        <a href="https://wa.me/542494374820?text=Necesito%20asistencia%20tecnica%20porfavor!!!%20 del campo/estancia:">
+
+            <span class="material-symbols-outlined icono-ayuda">
+                support_agent
+            </span>
+
+            <br>Ayuda
+
+        </a>
+
+        <a href="ajustes.html">
+            ⚙️<br>Ajustes
+        </a>
+
+    </nav>
+
+</section>
+
+
+<!-- =========================================================
+     HISTORIAL
+========================================================= -->
+
+<section id="historial" class="pantalla-historial">
+
+    <header class="historial-header">
+
+        <a href="home.html" class="btn-volver">
+            ←
+        </a>
+
+        <h1>
+            Historial
+        </h1>
+
+    </header>
+
+
+    <main class="historial-contenido">
+
+        <a href="historialdetalle.html">
+
+            <div class="tarjeta-silo">
+
+                <div class="silo-info">
+
+                    <h3>
+                        Silobolsa 1
+                    </h3>
+
+                    <p>
+                        Ver registro
+                    </p>
+
+                </div>
+
+                <span class="flecha">
+                    ›
+                </span>
+
+            </div>
+
+
+            <div class="tarjeta-silo">
+
+                <div class="silo-info">
+
+                    <h3>
+                        Silobolsa 2
+                    </h3>
+
+                    <p>
+                        Ver registro
+                    </p>
+
+                </div>
+
+                <span class="flecha">
+                    ›
+                </span>
+
+            </div>
+
+
+            <div class="tarjeta-silo">
+
+                <div class="silo-info">
+
+                    <h3>
+                        Silobolsa 3
+                    </h3>
+
+                    <p>
+                        Ver registro
+                    </p>
+
+                </div>
+
+                <span class="flecha">
+                    ›
+                </span>
+
+            </div>
+
+        </a>
+
+    </main>
+
+
+    <nav class="menu-inferior">
+
+        <a href="home.html">
+            🏠<br>Inicio
+        </a>
+
+        <a href="alertas.html">
+            🔔<br>Alertas
+        </a>
+
+        <a href="historial.html" class="activo">
+            🕒<br>Historial
+        </a>
+
+        <a href="https://wa.me/542494374820?text=Necesito%20asistencia%20tecnica%20porfavor!!!%20 del campo/estancia:">
+
+            <span class="material-symbols-outlined icono-ayuda">
+                support_agent
+            </span>
+
+            <br>Ayuda
+
+        </a>
+
+        <a href="ajustes.html">
+            ⚙️<br>Ajustes
+        </a>
+
+    </nav>
+
+</section>
+
+
+<!-- =========================================================
+     HISTORIAL SILOBOLSA
+========================================================= -->
+
+<section
+    id="historial-silobolsa"
+    class="pantalla-historial"
+>
+
+    <header class="historial-header">
+
+        <a href="historial.html" class="btn-volver">
+            ←
+        </a>
+
+        <h1>
+            Historial
+            <br>
+            Silobolsa 1
+        </h1>
+
+    </header>
+
+
+    <main class="historial-contenido">
+
+        <a href="#" class="tarjeta-historial">
+
+            <div class="info-historial">
+
+                <span class="icono-historial">
+                    📅
+                </span>
+
+                <div>
+
+                    <h3>
+                        Semana pasada
+                    </h3>
+
+                    <p>
+                        Ver registros
+                    </p>
+
+                </div>
+
+            </div>
+
+            <span class="flecha-historial">
+                ›
+            </span>
+
+        </a>
+
+
+        <a href="#" class="tarjeta-historial">
+
+            <div class="info-historial">
+
+                <span class="icono-historial">
+                    📅
+                </span>
+
+                <div>
+
+                    <h3>
+                        Mes pasado
+                    </h3>
+
+                    <p>
+                        Ver registros
+                    </p>
+
+                </div>
+
+            </div>
+
+            <span class="flecha-historial">
+                ›
+            </span>
+
+        </a>
+
+
+        <a href="#" class="tarjeta-historial">
+
+            <div class="info-historial">
+
+                <span class="icono-historial">
+                    📅
+                </span>
+
+                <div>
+
+                    <h3>
+                        Año pasado
+                    </h3>
+
+                    <p>
+                        Ver registros
+                    </p>
+
+                </div>
+
+            </div>
+
+            <span class="flecha-historial">
+                ›
+            </span>
+
+        </a>
+
+    </main>
+
+
+    <nav class="menu-inferior">
+
+        <a href="home.html">
+            🏠<br>Inicio
+        </a>
+
+        <a href="alertas.html">
+            🔔<br>Alertas
+        </a>
+
+        <a href="historial.html" class="activo">
+            🕒<br>Historial
+        </a>
+
+        <a href="https://wa.me/542494374820?text=Necesito%20asistencia%20tecnica%20porfavor!!!%20 del campo/estancia:">
+
+            <span class="material-symbols-outlined icono-ayuda">
+                support_agent
+            </span>
+
+            <br>Ayuda
+
+        </a>
+
+        <a href="ajustes.html">
+            ⚙️<br>Ajustes
+        </a>
+
+    </nav>
+
+</section>
+
+
+<!-- =========================================================
+     AJUSTES
+========================================================= -->
+
+<section id="ajustes" class="pantalla-ajustes">
+
+    <header class="ajustes-header">
+
+        <a href="home.html" class="btn-volver">
+            ←
+        </a>
+
+        <h1>
+            Mi Cuenta
+        </h1>
+
+    </header>
+
+
+    <main class="ajustes-contenido">
+
+        <div class="tarjeta-ajuste">
+
+            <h3>
+                👤 Usuario
+            </h3>
+
+            <input
+                type="text"
+                placeholder="Estancia Los Álamos"
+            >
+
+        </div>
+
+
+        <div class="tarjeta-ajuste">
+
+            <h3>
+                🔒 Contraseña
+            </h3>
+
+            <input
+                type="password"
+                placeholder="••••••••"
+            >
+
+        </div>
+
+
+        <div class="tarjeta-ajuste">
+
+            <h3>
+                🔔 Notificaciones
+            </h3>
+
+
+            <label class="switch-item">
+
+                <span>
+                    Temperatura
+                </span>
+
+                <input
+                    type="checkbox"
+                    checked
+                >
+
+            </label>
+
+
+            <label class="switch-item">
+
+                <span>
+                    Humedad
+                </span>
+
+                <input
+                    type="checkbox"
+                    checked
+                >
+
+            </label>
+
+
+            <label class="switch-item">
+
+                <span>
+                    Movimiento
+                </span>
+
+                <input
+                    type="checkbox"
+                    checked
+                >
+
+            </label>
+
+        </div>
+
+
+        <div class="tarjeta-ajuste">
+
+            <h3>
+                ℹ Información
+            </h3>
+
+            <p>
+                <strong>Versión:</strong>
+                1.0
+            </p>
+
+            <p>
+                <strong>Dispositivo:</strong>
+                Conectado
+            </p>
+
+            <p>
+                <strong>Última sincronización:</strong>
+                Hoy 14:32 hs
             </p>
 
         </div>
 
-    </section>
+
+        <button class="btn-guardar">
+            Guardar cambios
+        </button>
+
+
+        <button
+            class="btn-cerrar"
+            type="button"
+            onclick="cerrarSesion()"
+        >
+            Cerrar sesión
+        </button>
+
+    </main>
+
+
+    <nav class="menu-inferior">
+
+        <a href="home.html">
+            🏠<br>Inicio
+        </a>
+
+        <a href="alertas.html">
+            🔔<br>Alertas
+        </a>
+
+        <a href="historial.html">
+            🕒<br>Historial
+        </a>
+
+        <a href="https://wa.me/542494374820?text=Necesito%20asistencia%20tecnica%20porfavor!!!%20 del campo/estancia:">
+
+            <span class="material-symbols-outlined icono-ayuda">
+                support_agent
+            </span>
+
+            <br>Ayuda
+
+        </a>
+
+        <a href="ajustes.html" class="activo">
+            ⚙️<br>Ajustes
+        </a>
+
+    </nav>
+
+</section>
+
+
+<!-- =========================================================
+     PANTALLA ADMINISTRADOR
+     SOLO ADMIN
+========================================================= -->
+
+<section
+    id="administrador"
+    class="pantalla-home solo-admin seccion-oculta"
+>
+
+    <header class="home-header">
+
+        <h1 style="color:var(--blanco); font-size:28px;">
+            Administración
+        </h1>
+
+    </header>
+
+
+    <main class="home-contenido">
+
+        <div class="tarjeta-silo">
+
+            <div class="silo-info">
+
+                <h3>
+                    Clientes
+                </h3>
+
+                <p>
+                    Gestionar clientes
+                </p>
+
+            </div>
+
+            <span class="flecha">
+                ›
+            </span>
+
+        </div>
+
+
+        <div class="tarjeta-silo">
+
+            <div class="silo-info">
+
+                <h3>
+                    Varas
+                </h3>
+
+                <p>
+                    Gestionar varas sensoras
+                </p>
+
+            </div>
+
+            <span class="flecha">
+                ›
+            </span>
+
+        </div>
+
+
+        <div class="tarjeta-silo">
+
+            <div class="silo-info">
+
+                <h3>
+                    Mantenimiento
+                </h3>
+
+                <p>
+                    Gestionar mantenimiento
+                </p>
+
+            </div>
+
+            <span class="flecha">
+                ›
+            </span>
+
+        </div>
+
+
+        <div class="tarjeta-silo">
+
+            <div class="silo-info">
+
+                <h3>
+                    Reportes
+                </h3>
+
+                <p>
+                    Consultar reportes
+                </p>
+
+            </div>
+
+            <span class="flecha">
+                ›
+            </span>
+
+        </div>
+
+    </main>
+
+</section>
+
+
+<!-- =========================================================
+     GESTIÓN DE CLIENTES Y CAMPOS
+     SOLO ADMIN
+========================================================= -->
+
+<section
+    id="clientes"
+    class="pantalla-home solo-admin seccion-oculta"
+>
+
+    <header class="home-header">
+
+        <h1>
+            Gestión de clientes
+        </h1>
+
+    </header>
+
+
+    <main class="home-contenido">
+
+
+        <!-- DATOS DEL CLIENTE -->
+
+        <div class="contenedor-cliente">
+
+            <div class="tarjeta-ajuste">
+
+                <h3>
+                    👤 Datos del cliente
+                </h3>
+
+
+                <form id="form-clientes">
+
+
+                    <div class="input-grupo">
+
+                        <label for="nombre">
+                            Nombre
+                        </label>
+
+                        <input
+                            type="text"
+                            id="nombre"
+                            name="nombre"
+                            placeholder="Ingresá el nombre"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="input-grupo">
+
+                        <label for="apellido">
+                            Apellido
+                        </label>
+
+                        <input
+                            type="text"
+                            id="apellido"
+                            name="apellido"
+                            placeholder="Ingresá el apellido"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="input-grupo">
+
+                        <label for="tel">
+                            Teléfono
+                        </label>
+
+                        <input
+                            type="text"
+                            id="tel"
+                            name="tel"
+                            placeholder="Ingresá el teléfono"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="input-grupo">
+
+                        <label for="mail">
+                            Mail
+                        </label>
+
+                        <input
+                            type="email"
+                            id="mail"
+                            name="mail"
+                            placeholder="Ingresá el mail"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="input-grupo">
+
+                        <label for="direccion">
+                            Dirección
+                        </label>
+
+                        <input
+                            type="text"
+                            id="direccion"
+                            name="direccion"
+                            placeholder="Ingresá la dirección"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="input-grupo">
+
+                        <label for="rol">
+                            Rol
+                        </label>
+
+                        <select
+                            id="rol"
+                            name="rol"
+                            required
+                        >
+
+                            <option
+                                value="cliente"
+                                selected
+                            >
+                                Cliente
+                            </option>
+
+                            <option value="admin">
+                                Administrador
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <button
+                        type="submit"
+                        class="btn-principal"
+                        id="btn-guardar"
+                    >
+                        Guardar
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+
+        <!-- LISTA CLIENTES -->
+
+        <section class="lista-container">
+
+            <h3>
+                Clientes registrados
+            </h3>
+
+            <div id="contenedor-cliente"></div>
+
+        </section>
+
+
+        <!-- DATOS DEL CAMPO -->
+
+        <form id="form-campo">
+
+            <div class="contenedor-campo">
+
+                <div class="tarjeta-ajuste">
+
+                    <h3>
+                        🌾 Datos del campo
+                    </h3>
+
+
+                    <div class="input-grupo">
+
+                        <label for="nombre-campo">
+                            Nombre del campo
+                        </label>
+
+                        <input
+                            type="text"
+                            id="nombre-campo"
+                            name="nombre"
+                            placeholder="Ingresá el nombre del campo"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="input-grupo">
+
+                        <label for="ubicacion">
+                            Ubicación
+                        </label>
+
+                        <input
+                            type="text"
+                            id="ubicacion"
+                            name="ubicacion"
+                            placeholder="Ingresá la ubicación"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="input-grupo">
+
+                        <label for="estado">
+                            Estado
+                        </label>
+
+                        <input
+                            type="text"
+                            id="estado"
+                            name="estado"
+                            placeholder="Ingresá el estado"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="input-grupo">
+
+                        <label for="cliente-id">
+                            Cliente
+                        </label>
+
+                        <select
+                            id="cliente-id"
+                            required
+                        >
+
+                            <option value="">
+                                Seleccioná un cliente
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="btn-principal"
+                id="btn-guardar-campo"
+            >
+                Guardar
+            </button>
+
+        </form>
+
+
+        <!-- LISTA CAMPOS -->
+
+        <section class="lista-container">
+
+            <h3>
+                Campos registrados
+            </h3>
+
+            <div id="contenedor-campos"></div>
+
+        </section>
+
+    </main>
+
+</section>
+
+
+<!-- =========================================================
+     SILOBOLSAS Y VARAS
+     SOLO ADMIN
+========================================================= -->
+
+<section
+    id="silos"
+    class="pantalla-home solo-admin seccion-oculta"
+>
+
+    <header class="home-header">
+
+        <h1>
+            Gestión de silobolsas
+        </h1>
+
+    </header>
+
+
+    <main class="home-contenido">
+
+
+        <!-- ================= SILOBOLSA ================= -->
+
+        <form id="form-silobolsa">
+
+            <div class="tarjeta-ajuste">
+
+                <h3>
+                    🌾 Datos del silobolsa
+                </h3>
+
+
+                <div class="input-grupo">
+
+                    <label for="identificacion-sil">
+                        Numero de silobolsa
+                    </label>
+
+                    <input
+                        type="text"
+                        id="identificacion-sil"
+                        name="identificacion_sil"
+                        placeholder="Ingresá la identificación"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="input-grupo">
+
+                    <label for="tipo-grano-silo">
+                        Tipo de grano
+                    </label>
+
+                    <select
+                        id="tipo-grano-silo"
+                        name="tipo_grano"
+                        required
+                    >
+
+                        <option value="">
+                            Seleccioná el tipo de grano
+                        </option>
+
+                        <option value="maiz">
+                            Maíz
+                        </option>
+
+                        <option value="trigo">
+                            Trigo
+                        </option>
+
+                        <option value="soja">
+                            Soja
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="input-grupo">
+
+                    <label for="capacidad-toneladas">
+                        Capacidad (toneladas)
+                    </label>
+
+                    <input
+                        type="number"
+                        id="capacidad-toneladas"
+                        name="capacidad_toneladas"
+                        placeholder="Ingresá la capacidad"
+                        min="0"
+                        step="0.01"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="input-grupo">
+
+                    <label for="fecha-instalacion-silo">
+                        Fecha de instalación
+                    </label>
+
+                    <input
+                        type="date"
+                        id="fecha-instalacion-silo"
+                        name="fecha_instalacion"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="input-grupo">
+
+                    <label for="estado-silo">
+                        Estado
+                    </label>
+
+                    <select
+                        id="estado-silo"
+                        name="estado"
+                        required
+                    >
+
+                        <option value="">
+                            Seleccioná el estado
+                        </option>
+
+                        <option value="activo">
+                            Activo
+                        </option>
+
+                        <option value="inactivo">
+                            Inactivo
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="input-grupo">
+
+                    <label for="campo-id-silo">
+                        Campo
+                    </label>
+
+                    <select
+                        id="campo-id-silo"
+                        name="campo_id"
+                        required
+                    >
+
+                        <option value="">
+                            Seleccioná el campo
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="btn-principal"
+                    id="btn-guardar-silobolsa"
+                >
+                    Guardar
+                </button>
+
+            </div>
+
+        </form>
+
+
+        <!-- LISTA SILOBOLSAS -->
+
+        <section class="lista-container">
+
+            <h3>
+                Silobolsas registrados
+            </h3>
+
+            <div id="contenedor-silobolsas"></div>
+
+        </section>
+
+
+        <!-- ================= VARA SENSORA ================= -->
+
+        <form id="form-vara">
+
+            <div class="tarjeta-ajuste">
+
+                <h3>
+                    📡 Datos de la vara sensora
+                </h3>
+
+
+                <div class="input-grupo">
+
+                    <label for="posicion">
+                        Posición
+                    </label>
+
+                    <input
+                        type="text"
+                        id="posicion"
+                        name="posicion"
+                        placeholder="Ingresá la posición"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="input-grupo">
+
+                    <label for="fecha-instalacion">
+                        Fecha de instalación
+                    </label>
+
+                    <input
+                        type="date"
+                        id="fecha-instalacion"
+                        name="fecha_instalacion"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="input-grupo">
+
+                    <label for="estado-vara">
+                        Estado operativo
+                    </label>
+
+                    <select
+                        id="estado-vara"
+                        name="estado_operativo"
+                        required
+                    >
+
+                        <option value="">
+                            Seleccioná el estado
+                        </option>
+
+                        <option value="activa">
+                            Activa
+                        </option>
+
+                        <option value="inactiva">
+                            Inactiva
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="input-grupo">
+
+                    <label for="silo-id">
+                        Silobolsa
+                    </label>
+
+                    <select
+                        id="silo-id"
+                        name="silos_id"
+                        required
+                    >
+
+                        <option value="">
+                            Seleccioná el silobolsa
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="btn-principal"
+                    id="btn-guardar-vara"
+                >
+                    Guardar
+                </button>
+
+            </div>
+
+        </form>
+
+    </main>
+
+</section>
+
+
+</div>
+
+
+<!-- =========================================================
+     JS
+========================================================= -->
+
+<script src="app2.js"></script>
+
 </body>
+
 </html>
